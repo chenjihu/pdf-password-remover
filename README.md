@@ -1,81 +1,85 @@
 # PDF Password Remover
 
-批量移除指定目录内 PDF 的密码，支持递归子目录。
+Language: English | [简体中文](README.zh-CN.md)
 
-## 功能
+Batch remove passwords from all PDFs in a folder (recursively).
 
-- 递归扫描目录内所有 PDF 文件
-- 移除密码并输出到新目录
-- 保留原始相对路径结构
+## Features
 
-## 依赖
+- Recursively scan all PDFs in a directory
+- Remove passwords and output to a new folder
+- Preserve original relative path structure
+
+## Requirements
 
 - Go 1.21+
 - [pdfcpu](https://github.com/pdfcpu/pdfcpu)
 
-## 快速开始
+## Quick Start
 
 ```bash
 go mod tidy
 ```
 
 ```bash
-go run . -dir /path/to/pdfs -password "你的密码"
+go run . -dir /path/to/pdfs -password "your-password"
 ```
 
-默认输出到：`<dir>/decrypted`。
+Default output folder: `<dir>/decrypted`.
 
-## 参数说明
+## Parameters
 
-| 参数 | 说明 | 必填 |
+| Flag | Description | Required |
 | --- | --- | --- |
-| `-dir` | 需要处理的目录 | 是 |
-| `-password` | PDF 用户或所有者密码 | 是 |
-| `-out` | 输出目录（默认 `<dir>/decrypted`） | 否 |
-| `-ignore-structure` | 遇到结构树错误时标记为跳过 | 否 |
-| `-repair-with-qpdf` | 结构树错误时用 qpdf 修复解密（需安装 qpdf，未安装会提示） | 否 |
+| `-dir` | Target directory containing PDFs | Yes |
+| `-password` | PDF user or owner password | Yes |
+| `-out` | Output directory (default `<dir>/decrypted`) | No |
+| `-ignore-structure` | Mark structural errors as skipped | No |
+| `-repair-with-qpdf` | Use qpdf to repair/decrypt structural errors (requires qpdf) | No |
 
-## 示例
+## Examples
 
 ```bash
 go run . -dir ./samples -password "123456" -out ./output
 ```
 
-结构异常 PDF 兼容修复（需要 qpdf）：
+Repair structural issues with qpdf:
 
 ```bash
 go run . -dir ./samples -password "123456" -repair-with-qpdf
 ```
 
-安装 qpdf（macOS）：
+## Install qpdf
+
+macOS:
 
 ```bash
 brew install qpdf
 ```
 
-安装 qpdf（Windows）：
+Windows (Chocolatey):
 
 ```powershell
 choco install qpdf
 ```
 
-或使用 Scoop：
+Windows (Scoop):
 
 ```powershell
 scoop install qpdf
 ```
 
-手动安装（Windows）：
+Windows manual install:
 
-- 下载地址：https://github.com/qpdf/qpdf/releases
-- 解压后将 `bin` 目录加入系统 PATH
+- Download: https://github.com/qpdf/qpdf/releases
+- Add the `bin` directory to your system PATH
 
-## 注意事项
+## Notes
 
-- 仅处理 `.pdf` 后缀文件（大小写不敏感）。
-- 输出目录会自动创建。
-- 遇到失败文件会在控制台打印错误。
-- 未开启 `-repair-with-qpdf` 时，如果检测到结构异常，会提示使用该参数进行修复解密。
-- Windows 下建议使用 PowerShell，路径请使用引号包裹，例如：`-dir "C:\\path\\to\\pdfs"`。
-- 如使用 CMD，建议使用双引号并避免单引号：`-dir "C:\\path\\to\\pdfs" -password "123456"`。
-- Windows 可先构建可执行文件：`go build -o pdf-password-remover.exe`，然后运行 `pdf-password-remover.exe -dir "C:\\path\\to\\pdfs" -password "123456"`。
+- Only files with `.pdf` extension are processed (case-insensitive).
+- Output directories are created automatically.
+- Errors are printed in the console.
+- If `-repair-with-qpdf` is not enabled and structural errors are detected, the tool will suggest using this flag.
+- On Windows, use PowerShell and quote paths: `-dir "C:\\path\\to\\pdfs"`.
+- If using CMD, avoid single quotes: `-dir "C:\\path\\to\\pdfs" -password "123456"`.
+- You can build an exe: `go build -o pdf-password-remover.exe` then run `pdf-password-remover.exe -dir "C:\\path\\to\\pdfs" -password "123456"`.
