@@ -53,9 +53,29 @@ go run . -dir ./samples -password "123456" -repair-with-qpdf
 brew install qpdf
 ```
 
+安装 qpdf（Windows）：
+
+```powershell
+choco install qpdf
+```
+
+或使用 Scoop：
+
+```powershell
+scoop install qpdf
+```
+
+手动安装（Windows）：
+
+- 下载地址：https://github.com/qpdf/qpdf/releases
+- 解压后将 `bin` 目录加入系统 PATH
+
 ## 注意事项
 
 - 仅处理 `.pdf` 后缀文件（大小写不敏感）。
 - 输出目录会自动创建。
 - 遇到失败文件会在控制台打印错误。
 - 未开启 `-repair-with-qpdf` 时，如果检测到结构异常，会提示使用该参数进行修复解密。
+- Windows 下建议使用 PowerShell，路径请使用引号包裹，例如：`-dir "C:\\path\\to\\pdfs"`。
+- 如使用 CMD，建议使用双引号并避免单引号：`-dir "C:\\path\\to\\pdfs" -password "123456"`。
+- Windows 可先构建可执行文件：`go build -o pdf-password-remover.exe`，然后运行 `pdf-password-remover.exe -dir "C:\\path\\to\\pdfs" -password "123456"`。
